@@ -1,0 +1,25 @@
+[package]
+name = "chaiklang-discord-rs"
+version = "0.1.0"
+edition = "2021"
+description = "A small, well-typed Discord connect+reply client in Rust (Oracle School quiz). No unwrap, explicit types, unit tested."
+license = "MIT"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tungstenite = { version = "0.24", features = ["rustls-tls-native-roots"], optional = true }
+ureq = { version = "2", features = ["json", "tls"], optional = true }
+
+[features]
+# `live` pulls in the real gateway (WebSocket) + REST reply I/O.
+# Without it, the binary runs in demo mode and the pure core + tests still build.
+live = ["dep:tungstenite", "dep:ureq"]
+
+[[bin]]
+name = "chaiklang-discord-rs"
+path = "src/main.rs"
+
+[lib]
+name = "chaiklang_discord_rs"
+path = "src/lib.rs"
